@@ -8,7 +8,7 @@ type ExperienceItem = z.infer<typeof ExperienceItemSchema>;
 export async function extractTextFromPdfBuffer(buffer: Uint8Array): Promise<string> {
   const pdf = await getDocumentProxy(buffer);
   const { text } = await extractText(pdf, { mergePages: true });
-  return typeof text === 'string' ? text : Array.isArray(text) ? text.join('\n') : '';
+  return text ?? '';
 }
 
 function splitSections(lines: string[]): Record<string, string[]> {
